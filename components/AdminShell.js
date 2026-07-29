@@ -8,6 +8,7 @@ import { logoutAdmin } from "@/lib/actions/adminAuth";
 const NAV = [
   { href: "/admin/orders", label: "Orders" },
   { href: "/admin/products", label: "Products" },
+  { href: "/admin/images", label: "Site Images" },
   { href: "/admin/settings", label: "Settings" },
 ];
 
