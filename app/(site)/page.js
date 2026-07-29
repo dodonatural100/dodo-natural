@@ -22,12 +22,8 @@ export default async function HomePage() {
     <>
       {/* ===== Hero ===== */}
       <section className="hero" id="top">
-        {settings.hero_image ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={settings.hero_image} alt="" className="hero-bg" />
-        ) : (
-          <div className="hero-bg-placeholder" />
-        )}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={settings.hero_image || "/hero-banner.jpg"} alt="" className="hero-bg" />
         <div className="hero-overlay" />
         <div className="hero-inner">
           <h1 className="hero-title">formulated from nature</h1>

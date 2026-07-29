@@ -14,7 +14,14 @@ export default function ProductForm({ product }) {
 
   function handleImageChange(e) {
     const file = e.target.files?.[0];
-    if (file) setPreview(URL.createObjectURL(file));
+    if (!file) return;
+    if (file.size > 8 * 1024 * 1024) {
+      setError("That image is too large (max 8MB). Please choose a smaller file.");
+      e.target.value = "";
+      return;
+    }
+    setError("");
+    setPreview(URL.createObjectURL(file));
   }
 
   async function handleSubmit(e) {

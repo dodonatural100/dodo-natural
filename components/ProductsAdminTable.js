@@ -13,9 +13,14 @@ export default function ProductsAdminTable({ products }) {
   async function handleDelete(id, name) {
     if (!window.confirm(`Are you sure you want to delete "${name}"?`)) return;
     setBusyId(id);
-    await deleteProduct(id);
-    setBusyId(null);
-    router.refresh();
+    try {
+      await deleteProduct(id);
+      router.refresh();
+    } catch (err) {
+      alert(err.message || "Failed to delete, please try again.");
+    } finally {
+      setBusyId(null);
+    }
   }
 
   return (

@@ -25,15 +25,20 @@ export default function SettingsForm({ settings }) {
     setError("");
     setSaved(false);
     setPending(true);
-    const result = await updateSettings(form);
-    setPending(false);
-    if (!result.success) {
-      setError(result.error || "Something went wrong, please try again.");
-      return;
+    try {
+      const result = await updateSettings(form);
+      if (!result.success) {
+        setError(result.error || "Something went wrong, please try again.");
+        return;
+      }
+      setSaved(true);
+      router.refresh();
+      setTimeout(() => setSaved(false), 2500);
+    } catch (err) {
+      setError(err.message || "Something went wrong, please try again.");
+    } finally {
+      setPending(false);
     }
-    setSaved(true);
-    router.refresh();
-    setTimeout(() => setSaved(false), 2500);
   }
 
   return (

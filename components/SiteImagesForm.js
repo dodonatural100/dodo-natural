@@ -21,7 +21,14 @@ function ImageRow({ slot, currentUrl }) {
 
   function handleFileChange(e) {
     const file = e.target.files?.[0];
-    if (file) setPreview(URL.createObjectURL(file));
+    if (!file) return;
+    if (file.size > 8 * 1024 * 1024) {
+      setError("That image is too large (max 8MB). Please choose a smaller file.");
+      e.target.value = "";
+      return;
+    }
+    setError("");
+    setPreview(URL.createObjectURL(file));
   }
 
   async function handleSubmit(e) {
@@ -30,15 +37,21 @@ function ImageRow({ slot, currentUrl }) {
     setSaved(false);
     setPending(true);
     const formData = new FormData(e.target);
-    const result = await updateSiteImage(slot.key, formData);
-    setPending(false);
-    if (!result.success) {
-      setError(result.error || "Something went wrong, please try again.");
-      return;
+    try {
+      const result = await updateSiteImage(slot.key, formData);
+      if (!result.success) {
+        setError(result.error || "Something went wrong, please try again.");
+        setPending(false);
+        return;
+      }
+      setSaved(true);
+      router.refresh();
+      setTimeout(() => setSaved(false), 2500);
+    } catch (err) {
+      setError(err.message || "Upload failed — the image may be too large. Try a smaller file.");
+    } finally {
+      setPending(false);
     }
-    setSaved(true);
-    router.refresh();
-    setTimeout(() => setSaved(false), 2500);
   }
 
   return (

@@ -12,10 +12,15 @@ export default function EmailStatusCard({ order }) {
   async function handleResend() {
     setPending(true);
     setMessage("");
-    const result = await resendCustomerEmail(order.id);
-    setPending(false);
-    setMessage(result.success ? "Resent successfully" : result.error);
-    router.refresh();
+    try {
+      const result = await resendCustomerEmail(order.id);
+      setMessage(result.success ? "Resent successfully" : result.error);
+      router.refresh();
+    } catch (err) {
+      setMessage(err.message || "Something went wrong, please try again.");
+    } finally {
+      setPending(false);
+    }
   }
 
   return (

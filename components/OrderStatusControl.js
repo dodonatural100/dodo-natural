@@ -15,12 +15,17 @@ export default function OrderStatusControl({ orderId, currentStatus }) {
   async function handleSave() {
     setPending(true);
     setSaved(false);
-    const result = await updateOrderStatus(orderId, status);
-    setPending(false);
-    if (result.success) {
-      setSaved(true);
-      router.refresh();
-      setTimeout(() => setSaved(false), 2000);
+    try {
+      const result = await updateOrderStatus(orderId, status);
+      if (result.success) {
+        setSaved(true);
+        router.refresh();
+        setTimeout(() => setSaved(false), 2000);
+      }
+    } catch (err) {
+      // no-op — UI simply stops showing "Saving..." below
+    } finally {
+      setPending(false);
     }
   }
 

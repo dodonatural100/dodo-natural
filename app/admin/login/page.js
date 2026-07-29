@@ -15,14 +15,19 @@ export default function AdminLoginPage() {
     e.preventDefault();
     setError("");
     setPending(true);
-    const result = await loginAdmin(password);
-    if (!result.success) {
-      setError(result.error || "Something went wrong, please try again.");
+    try {
+      const result = await loginAdmin(password);
+      if (!result.success) {
+        setError(result.error || "Something went wrong, please try again.");
+        return;
+      }
+      router.push("/admin/orders");
+      router.refresh();
+    } catch (err) {
+      setError(err.message || "Something went wrong, please try again.");
+    } finally {
       setPending(false);
-      return;
     }
-    router.push("/admin/orders");
-    router.refresh();
   }
 
   return (

@@ -12,17 +12,22 @@ export default function SeedIngredientsButton() {
   async function handleClick() {
     setPending(true);
     setMessage("");
-    const result = await seedIngredientProducts();
-    setPending(false);
-    if (result.success) {
-      setMessage(
-        result.added > 0
-          ? `Added ${result.added} ingredient products.`
-          : "All starter ingredients are already in your catalog."
-      );
-      router.refresh();
-    } else {
-      setMessage(result.error || "Something went wrong.");
+    try {
+      const result = await seedIngredientProducts();
+      if (result.success) {
+        setMessage(
+          result.added > 0
+            ? `Added ${result.added} ingredient products.`
+            : "All starter ingredients are already in your catalog."
+        );
+        router.refresh();
+      } else {
+        setMessage(result.error || "Something went wrong.");
+      }
+    } catch (err) {
+      setMessage(err.message || "Something went wrong.");
+    } finally {
+      setPending(false);
     }
   }
 
