@@ -10,8 +10,8 @@ export default async function AdminProductsPage() {
   return (
     <div>
       <div className="admin-header">
-        <h1>المنتجات</h1>
-        <Link href="/admin/products/new" className="btn btn-primary">+ إضافة منتج</Link>
+        <h1>Products</h1>
+        <Link href="/admin/products/new" className="btn btn-primary">+ Add Product</Link>
       </div>
       <ProductsAdminTable products={products} />
     </div>

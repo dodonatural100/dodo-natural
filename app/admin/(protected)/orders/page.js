@@ -9,7 +9,7 @@ export default async function AdminOrdersPage() {
   return (
     <div>
       <div className="admin-header">
-        <h1>الطلبات</h1>
+        <h1>Orders</h1>
       </div>
       <OrdersTable orders={orders} />
     </div>

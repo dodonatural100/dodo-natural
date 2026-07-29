@@ -28,7 +28,7 @@ export default function SettingsForm({ settings }) {
     const result = await updateSettings(form);
     setPending(false);
     if (!result.success) {
-      setError(result.error || "حصل خطأ، حاولي تاني.");
+      setError(result.error || "Something went wrong, please try again.");
       return;
     }
     setSaved(true);
@@ -39,30 +39,30 @@ export default function SettingsForm({ settings }) {
   return (
     <form className="admin-form" onSubmit={handleSubmit}>
       {error && <div className="form-error">{error}</div>}
-      {saved && <div className="success-note">تم حفظ الإعدادات ✓</div>}
+      {saved && <div className="success-note">Settings saved</div>}
 
       <div className="form-row">
-        <label>اسم المتجر</label>
+        <label>Store Name</label>
         <input value={form.store_name} onChange={(e) => update("store_name", e.target.value)} />
       </div>
 
       <div className="form-row">
-        <label>رقم الواتساب <span className="hint">(بصيغة دولية بدون + — مثال: 201026439597)</span></label>
+        <label>WhatsApp Number <span className="hint">(international format, no + — e.g. 201026439597)</span></label>
         <input dir="ltr" value={form.whatsapp_number} onChange={(e) => update("whatsapp_number", e.target.value)} />
       </div>
 
       <div className="form-row">
-        <label>رسوم الشحن (ج.م) <span className="hint">تظهر كخانة منفصلة في كل فاتورة</span></label>
+        <label>Shipping Fee (EGP) <span className="hint">shown as a separate line on every invoice</span></label>
         <input type="number" step="0.01" min="0" value={form.shipping_fee} onChange={(e) => update("shipping_fee", e.target.value)} />
       </div>
 
       <div className="form-row">
-        <label>الإيميل اللي بيوصله إشعار الطلبات</label>
+        <label>Order Notification Email</label>
         <input type="email" dir="ltr" value={form.admin_notify_email} onChange={(e) => update("admin_notify_email", e.target.value)} placeholder="Dodonatural100@gmail.com" />
       </div>
 
       <button type="submit" className="btn btn-primary" disabled={pending}>
-        {pending ? "جاري الحفظ..." : "حفظ الإعدادات"}
+        {pending ? "Saving..." : "Save Settings"}
       </button>
     </form>
   );

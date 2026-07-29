@@ -7,11 +7,11 @@ import { useCart } from "@/lib/cart-context";
 import { placeOrder } from "@/lib/actions/orders";
 
 const GOVERNORATES = [
-  "القاهرة", "الجيزة", "الإسكندرية", "الدقهلية", "البحر الأحمر", "البحيرة",
-  "الفيوم", "الغربية", "الإسماعيلية", "المنوفية", "المنيا", "القليوبية",
-  "الوادي الجديد", "السويس", "أسوان", "أسيوط", "بني سويف", "بورسعيد",
-  "دمياط", "الشرقية", "جنوب سيناء", "كفر الشيخ", "مطروح", "الأقصر",
-  "قنا", "شمال سيناء", "سوهاج",
+  "Cairo", "Giza", "Alexandria", "Dakahlia", "Red Sea", "Beheira",
+  "Fayoum", "Gharbia", "Ismailia", "Monufia", "Minya", "Qalyubia",
+  "New Valley", "Suez", "Aswan", "Assiut", "Beni Suef", "Port Said",
+  "Damietta", "Sharqia", "South Sinai", "Kafr El Sheikh", "Matrouh",
+  "Luxor", "Qena", "North Sinai", "Sohag",
 ];
 
 export default function CheckoutForm({ shippingFee }) {
@@ -42,14 +42,14 @@ export default function CheckoutForm({ shippingFee }) {
         items: items.map((it) => ({ id: it.id, qty: it.qty })),
       });
       if (!result.success) {
-        setError(result.error || "حصل خطأ، حاولي تاني.");
+        setError(result.error || "Something went wrong, please try again.");
         setPending(false);
         return;
       }
       clear();
       router.push(`/order/${result.token}`);
     } catch (err) {
-      setError("حصل خطأ غير متوقع، حاولي تاني.");
+      setError("Unexpected error, please try again.");
       setPending(false);
     }
   }
@@ -57,10 +57,9 @@ export default function CheckoutForm({ shippingFee }) {
   if (hydrated && items.length === 0) {
     return (
       <div className="empty-cart">
-        <div className="empty-cart-emoji">🛍️</div>
-        <h1>السلة فاضية</h1>
-        <p>ضيفي منتجات للسلة الأول عشان تكملي الطلب.</p>
-        <Link href="/products" className="btn btn-primary">تسوقي دلوقتي</Link>
+        <h1>Your Cart is Empty</h1>
+        <p>Add some products to your cart before checking out.</p>
+        <Link href="/products" className="btn btn-primary">Shop Now</Link>
       </div>
     );
   }
@@ -74,62 +73,62 @@ export default function CheckoutForm({ shippingFee }) {
 
         <div className="form-grid-2">
           <div className="form-row">
-            <label>الاسم الكامل</label>
-            <input required value={form.customerName} onChange={(e) => update("customerName", e.target.value)} placeholder="اسمك بالكامل" />
+            <label>Full Name</label>
+            <input required value={form.customerName} onChange={(e) => update("customerName", e.target.value)} placeholder="Your full name" />
           </div>
           <div className="form-row">
-            <label>رقم الهاتف</label>
+            <label>Phone Number</label>
             <input required type="tel" dir="ltr" value={form.phone} onChange={(e) => update("phone", e.target.value)} placeholder="01xxxxxxxxx" />
           </div>
         </div>
 
         <div className="form-row">
-          <label>البريد الإلكتروني <span className="hint">(اختياري، هنبعتلك نسخة من الفاتورة)</span></label>
+          <label>Email <span className="hint">(optional — we&apos;ll send you a copy of your invoice)</span></label>
           <input type="email" dir="ltr" value={form.email} onChange={(e) => update("email", e.target.value)} placeholder="example@email.com" />
         </div>
 
         <div className="form-row">
-          <label>المحافظة</label>
+          <label>Governorate</label>
           <select required value={form.governorate} onChange={(e) => update("governorate", e.target.value)}>
-            <option value="" disabled>اختاري المحافظة</option>
+            <option value="" disabled>Select your governorate</option>
             {GOVERNORATES.map((g) => <option key={g} value={g}>{g}</option>)}
           </select>
         </div>
 
         <div className="form-row">
-          <label>العنوان بالتفصيل</label>
-          <textarea required rows={3} value={form.address} onChange={(e) => update("address", e.target.value)} placeholder="المنطقة، الشارع، رقم العمارة، الدور، الشقة..." />
+          <label>Full Address</label>
+          <textarea required rows={3} value={form.address} onChange={(e) => update("address", e.target.value)} placeholder="Area, street, building number, floor, apartment..." />
         </div>
 
         <div className="form-row">
-          <label>ملاحظات <span className="hint">(اختياري)</span></label>
-          <textarea rows={2} value={form.notes} onChange={(e) => update("notes", e.target.value)} placeholder="مثلاً: اتصلي قبل التوصيل" />
+          <label>Notes <span className="hint">(optional)</span></label>
+          <textarea rows={2} value={form.notes} onChange={(e) => update("notes", e.target.value)} placeholder="e.g. Call before delivery" />
         </div>
 
         <button type="submit" className="btn btn-primary btn-block" disabled={pending}>
-          {pending ? "جاري إرسال الطلب..." : "تأكيد الطلب"}
+          {pending ? "Placing your order..." : "Confirm Order"}
         </button>
       </form>
 
       <div className="order-summary-card">
-        <h3>ملخص الطلب</h3>
+        <h3>Order Summary</h3>
         {items.map((it) => (
           <div className="summary-item" key={it.id}>
             <span>{it.name} × {it.qty}</span>
-            <span>{(it.price * it.qty).toFixed(2)} ج.م</span>
+            <span>EGP {(it.price * it.qty).toFixed(2)}</span>
           </div>
         ))}
         <div className="summary-row" style={{ marginTop: 10 }}>
-          <span>الإجمالي الفرعي</span>
-          <span>{subtotal.toFixed(2)} ج.م</span>
+          <span>Subtotal</span>
+          <span>EGP {subtotal.toFixed(2)}</span>
         </div>
         <div className="summary-row">
-          <span>الشحن</span>
-          <span>{shippingFee.toFixed(2)} ج.م</span>
+          <span>Shipping</span>
+          <span>EGP {shippingFee.toFixed(2)}</span>
         </div>
         <div className="summary-row total">
-          <span>الإجمالي الكلي</span>
-          <span>{total.toFixed(2)} ج.م</span>
+          <span>Total</span>
+          <span>EGP {total.toFixed(2)}</span>
         </div>
       </div>
     </div>

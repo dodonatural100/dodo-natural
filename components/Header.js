@@ -4,27 +4,55 @@ import Link from "next/link";
 import Image from "next/image";
 import { useState } from "react";
 import { useCart } from "@/lib/cart-context";
+import { NAV_STRUCTURE } from "@/lib/categories";
 
 export default function Header() {
   const [open, setOpen] = useState(false);
+  const [mobileExpanded, setMobileExpanded] = useState(null);
   const { count } = useCart();
+
+  function closeAll() {
+    setOpen(false);
+    setMobileExpanded(null);
+  }
 
   return (
     <header className="site-header">
       <div className="wrap header-inner">
-        <Link href="/" className="brand" onClick={() => setOpen(false)}>
-          <Image src="/logo.png" alt="دودو ناتشورال" width={58} height={58} className="brand-logo" priority />
+        <Link href="/" className="brand" onClick={closeAll}>
+          <Image src="/logo.png" alt="Dodo Natural" width={54} height={54} className="brand-logo" priority />
+          <span className="brand-name">Dodo Natural</span>
         </Link>
 
         <nav className={`main-nav ${open ? "open" : ""}`}>
-          <Link href="/products" onClick={() => setOpen(false)}>المنتجات</Link>
-          <Link href="/#about" onClick={() => setOpen(false)}>قصتنا</Link>
-          <Link href="/#why" onClick={() => setOpen(false)}>ليه دودو؟</Link>
-          <Link href="/#contact" onClick={() => setOpen(false)}>تواصلي معنا</Link>
+          {NAV_STRUCTURE.map((section) => (
+            <div className="nav-dropdown" key={section.key}>
+              <button
+                className="nav-dropdown-trigger"
+                onClick={() => setMobileExpanded((cur) => (cur === section.key ? null : section.key))}
+              >
+                {section.label}
+                <span className="nav-caret">▾</span>
+              </button>
+              <div className={`nav-dropdown-menu ${mobileExpanded === section.key ? "mobile-open" : ""}`}>
+                {section.subcategories.map((sub) => (
+                  <Link key={sub.key} href={`/products?category=${sub.key}`} onClick={closeAll}>
+                    {sub.label}
+                  </Link>
+                ))}
+                <Link href={`/products?section=${section.key}`} onClick={closeAll} className="nav-dropdown-viewall">
+                  View all {section.label}
+                </Link>
+              </div>
+            </div>
+          ))}
+          <Link href="/products" onClick={closeAll}>Shop All</Link>
+          <Link href="/#about" onClick={closeAll}>About</Link>
+          <Link href="/#contact" onClick={closeAll}>Contact</Link>
         </nav>
 
         <div className="header-actions">
-          <Link href="/cart" className="cart-link" aria-label="السلة">
+          <Link href="/cart" className="cart-link" aria-label="Cart">
             <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2">
               <circle cx="9" cy="21" r="1.4" fill="currentColor" stroke="none" />
               <circle cx="18" cy="21" r="1.4" fill="currentColor" stroke="none" />
@@ -32,7 +60,7 @@ export default function Header() {
             </svg>
             {count > 0 && <span className="cart-badge">{count}</span>}
           </Link>
-          <button className="nav-toggle" aria-label="فتح القائمة" onClick={() => setOpen((v) => !v)}>
+          <button className="nav-toggle" aria-label="Open menu" onClick={() => setOpen((v) => !v)}>
             <span></span><span></span><span></span>
           </button>
         </div>

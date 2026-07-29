@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { updateOrderStatus } from "@/lib/actions/orders";
 
-const STATUSES = ["جديد", "قيد التجهيز", "تم الشحن", "تم التسليم", "ملغي"];
+const STATUSES = ["New", "Processing", "Shipped", "Delivered", "Cancelled"];
 
 export default function OrderStatusControl({ orderId, currentStatus }) {
   const router = useRouter();
@@ -27,13 +27,13 @@ export default function OrderStatusControl({ orderId, currentStatus }) {
   return (
     <div>
       <div className="form-row">
-        <label>حالة الطلب</label>
+        <label>Order Status</label>
         <select value={status} onChange={(e) => setStatus(e.target.value)}>
           {STATUSES.map((s) => <option key={s} value={s}>{s}</option>)}
         </select>
       </div>
       <button className="btn btn-primary btn-block" onClick={handleSave} disabled={pending}>
-        {pending ? "جاري الحفظ..." : saved ? "تم الحفظ ✓" : "حفظ الحالة"}
+        {pending ? "Saving..." : saved ? "Saved" : "Save Status"}
       </button>
     </div>
   );

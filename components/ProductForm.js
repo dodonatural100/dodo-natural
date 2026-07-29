@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { createProduct, updateProduct } from "@/lib/actions/products";
+import { NAV_STRUCTURE, ALL_CATEGORY_KEYS } from "@/lib/categories";
 
 export default function ProductForm({ product }) {
   const router = useRouter();
@@ -28,14 +29,14 @@ export default function ProductForm({ product }) {
         : await createProduct(formData);
 
       if (!result.success) {
-        setError(result.error || "حصل خطأ، حاولي تاني.");
+        setError(result.error || "Something went wrong, please try again.");
         setPending(false);
         return;
       }
       router.push("/admin/products");
       router.refresh();
     } catch (err) {
-      setError(err.message || "حصل خطأ غير متوقع.");
+      setError(err.message || "Unexpected error.");
       setPending(false);
     }
   }
@@ -45,57 +46,60 @@ export default function ProductForm({ product }) {
       {error && <div className="form-error">{error}</div>}
 
       <div className="form-row">
-        <label>صورة المنتج</label>
+        <label>Product Image</label>
         <div className="image-preview">
-          {preview ? (
+          {preview && (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={preview} alt="معاينة" />
-          ) : (
-            <span>🌿</span>
+            <img src={preview} alt="Preview" />
           )}
         </div>
         <input type="file" name="image" accept="image/*" onChange={handleImageChange} />
       </div>
 
       <div className="form-row">
-        <label>اسم المنتج</label>
-        <input name="name" required defaultValue={product?.name || ""} placeholder="مثال: زيت الشعر الطبيعي" />
+        <label>Product Name</label>
+        <input name="name" required defaultValue={product?.name || ""} placeholder="e.g. Pure Natural Hair Oil" />
       </div>
 
       <div className="form-row">
-        <label>الوصف</label>
-        <textarea name="description" rows={3} defaultValue={product?.description || ""} placeholder="وصف قصير للمنتج ومكوناته" />
+        <label>Description</label>
+        <textarea name="description" rows={3} defaultValue={product?.description || ""} placeholder="A short description of the product and its ingredients" />
       </div>
 
       <div className="form-grid-2">
         <div className="form-row">
-          <label>السعر الحالي (ج.م)</label>
+          <label>Current Price (EGP)</label>
           <input name="price" type="number" step="0.01" min="0" required defaultValue={product?.price ?? ""} />
         </div>
         <div className="form-row">
-          <label>السعر قبل الخصم <span className="hint">(اختياري)</span></label>
-          <input name="compare_at_price" type="number" step="0.01" min="0" defaultValue={product?.compare_at_price ?? ""} placeholder="سيبيه فاضي لو مفيش خصم" />
+          <label>Original Price <span className="hint">(optional)</span></label>
+          <input name="compare_at_price" type="number" step="0.01" min="0" defaultValue={product?.compare_at_price ?? ""} placeholder="Leave blank if no discount" />
         </div>
       </div>
 
       <div className="form-row">
-        <label>الفئة</label>
-        <select name="category" defaultValue={product?.category || "skin"}>
-          <option value="hair">للشعر</option>
-          <option value="skin">للبشرة</option>
+        <label>Category</label>
+        <select name="category" defaultValue={product?.category || ALL_CATEGORY_KEYS[0]}>
+          {NAV_STRUCTURE.map((section) => (
+            <optgroup label={section.label} key={section.key}>
+              {section.subcategories.map((sub) => (
+                <option key={sub.key} value={sub.key}>{sub.label}</option>
+              ))}
+            </optgroup>
+          ))}
         </select>
       </div>
 
       <div className="form-row checkbox-row">
         <input type="checkbox" name="in_stock" id="in_stock" defaultChecked={product ? product.in_stock : true} />
-        <label htmlFor="in_stock" style={{ margin: 0 }}>متوفر للبيع دلوقتي</label>
+        <label htmlFor="in_stock" style={{ margin: 0 }}>Currently in stock</label>
       </div>
 
       <div className="form-actions">
         <button type="submit" className="btn btn-primary" disabled={pending}>
-          {pending ? "جاري الحفظ..." : isEdit ? "حفظ التعديلات" : "إضافة المنتج"}
+          {pending ? "Saving..." : isEdit ? "Save Changes" : "Add Product"}
         </button>
-        <button type="button" className="btn btn-outline" onClick={() => router.push("/admin/products")}>إلغاء</button>
+        <button type="button" className="btn btn-outline" onClick={() => router.push("/admin/products")}>Cancel</button>
       </div>
     </form>
   );

@@ -3,20 +3,20 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 
-const STATUSES = ["الكل", "جديد", "قيد التجهيز", "تم الشحن", "تم التسليم", "ملغي"];
+const STATUSES = ["All", "New", "Processing", "Shipped", "Delivered", "Cancelled"];
 const BADGE_CLASS = {
-  "جديد": "badge-new",
-  "قيد التجهيز": "badge-processing",
-  "تم الشحن": "badge-shipped",
-  "تم التسليم": "badge-delivered",
-  "ملغي": "badge-cancelled",
+  "New": "badge-new",
+  "Processing": "badge-processing",
+  "Shipped": "badge-shipped",
+  "Delivered": "badge-delivered",
+  "Cancelled": "badge-cancelled",
 };
 
 export default function OrdersTable({ orders }) {
-  const [filter, setFilter] = useState("الكل");
+  const [filter, setFilter] = useState("All");
 
   const visible = useMemo(() => {
-    if (filter === "الكل") return orders;
+    if (filter === "All") return orders;
     return orders.filter((o) => o.status === filter);
   }, [orders, filter]);
 
@@ -32,26 +32,26 @@ export default function OrdersTable({ orders }) {
         <table className="admin-table">
           <thead>
             <tr>
-              <th>رقم الطلب</th>
-              <th>الاسم</th>
-              <th>الهاتف</th>
-              <th>الإجمالي</th>
-              <th>الحالة</th>
-              <th>التاريخ</th>
+              <th>Order #</th>
+              <th>Name</th>
+              <th>Phone</th>
+              <th>Total</th>
+              <th>Status</th>
+              <th>Date</th>
             </tr>
           </thead>
           <tbody>
             {visible.length === 0 ? (
-              <tr><td colSpan={6} style={{ textAlign: "center", padding: 30 }}>مفيش طلبات هنا.</td></tr>
+              <tr><td colSpan={6} style={{ textAlign: "center", padding: 30 }}>No orders here.</td></tr>
             ) : (
               visible.map((o) => (
                 <tr key={o.id}>
                   <td><Link href={`/admin/orders/${o.id}`}>#{o.id}</Link></td>
                   <td>{o.customer_name}</td>
                   <td dir="ltr">{o.phone}</td>
-                  <td>{Number(o.total).toFixed(2)} ج.م</td>
+                  <td>EGP {Number(o.total).toFixed(2)}</td>
                   <td><span className={`badge ${BADGE_CLASS[o.status] || ""}`}>{o.status}</span></td>
-                  <td>{new Date(o.created_at).toLocaleDateString("ar-EG")}</td>
+                  <td>{new Date(o.created_at).toLocaleDateString("en-GB")}</td>
                 </tr>
               ))
             )}

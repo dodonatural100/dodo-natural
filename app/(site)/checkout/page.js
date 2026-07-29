@@ -3,7 +3,7 @@ import CheckoutForm from "@/components/CheckoutForm";
 
 export const dynamic = "force-dynamic";
 
-export const metadata = { title: "إتمام الطلب | Dodo Natural" };
+export const metadata = { title: "Checkout | Dodo Natural" };
 
 export default async function CheckoutPage() {
   const settings = await getSettings();
@@ -11,7 +11,7 @@ export default async function CheckoutPage() {
 
   return (
     <div className="wrap">
-      <div className="page-hero" style={{ textAlign: "right" }}>
+      <div className="page-hero" style={{ textAlign: "left" }}>
         <h1>إتمام الطلب</h1>
       </div>
       <CheckoutForm shippingFee={shippingFee} />

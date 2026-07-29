@@ -10,10 +10,9 @@ export default function CartPage() {
     return (
       <div className="wrap">
         <div className="empty-cart">
-          <div className="empty-cart-emoji">🛍️</div>
-          <h1>السلة فاضية</h1>
-          <p>لسه ما ضفتيش أي منتج للسلة.</p>
-          <Link href="/products" className="btn btn-primary">تسوقي دلوقتي</Link>
+          <h1>Your Cart is Empty</h1>
+          <p>You haven&apos;t added any products yet.</p>
+          <Link href="/products" className="btn btn-primary">Shop Now</Link>
         </div>
       </div>
     );
@@ -21,8 +20,8 @@ export default function CartPage() {
 
   return (
     <div className="wrap">
-      <div className="page-hero" style={{ textAlign: "right" }}>
-        <h1>سلة المشتريات</h1>
+      <div className="page-hero" style={{ textAlign: "left" }}>
+        <h1>Your Cart</h1>
       </div>
 
       <div className="cart-layout">
@@ -30,37 +29,35 @@ export default function CartPage() {
           {items.map((it) => (
             <div className="cart-item" key={it.id}>
               <div className="cart-item-media">
-                {it.image_url ? (
+                {it.image_url && (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={it.image_url} alt={it.name} />
-                ) : (
-                  <span>🌿</span>
                 )}
               </div>
               <div className="cart-item-info">
                 <h4>{it.name}</h4>
-                <div className="cart-item-price">{it.price.toFixed(2)} ج.م × {it.qty}</div>
+                <div className="cart-item-price">EGP {it.price.toFixed(2)} × {it.qty}</div>
               </div>
               <div className="cart-item-actions">
                 <div className="qty-stepper">
-                  <button onClick={() => updateQty(it.id, it.qty - 1)} aria-label="تقليل">−</button>
+                  <button onClick={() => updateQty(it.id, it.qty - 1)} aria-label="Decrease">−</button>
                   <span>{it.qty}</span>
-                  <button onClick={() => updateQty(it.id, it.qty + 1)} aria-label="زيادة">+</button>
+                  <button onClick={() => updateQty(it.id, it.qty + 1)} aria-label="Increase">+</button>
                 </div>
-                <button className="remove-btn" onClick={() => removeItem(it.id)}>حذف</button>
+                <button className="remove-btn" onClick={() => removeItem(it.id)}>Remove</button>
               </div>
             </div>
           ))}
         </div>
 
         <div className="cart-summary">
-          <h3>ملخص الطلب</h3>
+          <h3>Order Summary</h3>
           <div className="summary-row">
-            <span>الإجمالي الفرعي</span>
-            <span>{subtotal.toFixed(2)} ج.م</span>
+            <span>Subtotal</span>
+            <span>EGP {subtotal.toFixed(2)}</span>
           </div>
-          <p style={{ fontSize: ".8rem", margin: "6px 0 16px" }}>هيتم حساب رسوم الشحن في صفحة إتمام الطلب.</p>
-          <Link href="/checkout" className="btn btn-primary btn-block">متابعة الشراء</Link>
+          <p style={{ fontSize: ".8rem", margin: "6px 0 16px" }}>Shipping will be calculated at checkout.</p>
+          <Link href="/checkout" className="btn btn-primary btn-block">Proceed to Checkout</Link>
         </div>
       </div>
     </div>

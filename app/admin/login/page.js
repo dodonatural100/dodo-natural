@@ -17,7 +17,7 @@ export default function AdminLoginPage() {
     setPending(true);
     const result = await loginAdmin(password);
     if (!result.success) {
-      setError(result.error || "حصل خطأ، حاولي تاني.");
+      setError(result.error || "Something went wrong, please try again.");
       setPending(false);
       return;
     }
@@ -28,12 +28,12 @@ export default function AdminLoginPage() {
   return (
     <div className="admin-login-wrap">
       <div className="admin-login-card">
-        <Image src="/logo.png" alt="دودو ناتشورال" width={64} height={64} style={{ margin: "0 auto" }} />
-        <h1>دخول لوحة التحكم</h1>
+        <Image src="/logo.png" alt="Dodo Natural" width={64} height={64} style={{ margin: "0 auto" }} />
+        <h1>Admin Login</h1>
         {error && <div className="form-error">{error}</div>}
         <form onSubmit={handleSubmit}>
-          <div className="form-row" style={{ textAlign: "right" }}>
-            <label>كلمة المرور</label>
+          <div className="form-row" style={{ textAlign: "left" }}>
+            <label>Password</label>
             <input
               type="password"
               required
@@ -44,7 +44,7 @@ export default function AdminLoginPage() {
             />
           </div>
           <button type="submit" className="btn btn-primary btn-block" disabled={pending}>
-            {pending ? "جاري الدخول..." : "دخول"}
+            {pending ? "Logging in..." : "Log In"}
           </button>
         </form>
       </div>

@@ -4,10 +4,9 @@ export default function NotFound() {
   return (
     <div className="wrap">
       <div className="empty-cart">
-        <div className="empty-cart-emoji">🌿</div>
-        <h1>الصفحة مش موجودة</h1>
-        <p>يمكن اللينك غلط أو الصفحة اتشالت.</p>
-        <Link href="/" className="btn btn-primary">الرجوع للصفحة الرئيسية</Link>
+        <h1>Page Not Found</h1>
+        <p>The link may be broken or the page may have been removed.</p>
+        <Link href="/" className="btn btn-primary">Back to Home</Link>
       </div>
     </div>
   );

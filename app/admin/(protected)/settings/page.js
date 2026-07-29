@@ -9,7 +9,7 @@ export default async function AdminSettingsPage() {
   return (
     <div>
       <div className="admin-header">
-        <h1>الإعدادات</h1>
+        <h1>Settings</h1>
       </div>
       <SettingsForm settings={settings} />
     </div>

@@ -18,7 +18,7 @@ export default function AddToCartBox({ product }) {
   if (!product.in_stock) {
     return (
       <div>
-        <p className="form-error" style={{ display: "inline-block" }}>غير متوفر حاليًا</p>
+        <p className="form-error" style={{ display: "inline-block" }}>Currently unavailable</p>
       </div>
     );
   }
@@ -27,16 +27,16 @@ export default function AddToCartBox({ product }) {
     <div>
       <div className="qty-row">
         <div className="qty-stepper">
-          <button onClick={() => setQty((q) => Math.max(1, q - 1))} aria-label="تقليل الكمية">−</button>
+          <button onClick={() => setQty((q) => Math.max(1, q - 1))} aria-label="Decrease quantity">−</button>
           <span>{qty}</span>
-          <button onClick={() => setQty((q) => Math.min(50, q + 1))} aria-label="زيادة الكمية">+</button>
+          <button onClick={() => setQty((q) => Math.min(50, q + 1))} aria-label="Increase quantity">+</button>
         </div>
       </div>
       <div className="hero-actions" style={{ justifyContent: "flex-start" }}>
         <button className="btn btn-primary" onClick={handleAdd}>
-          {added ? "تمت الإضافة ✓" : "أضيفي للسلة"}
+          {added ? "Added" : "Add to Cart"}
         </button>
-        <Link href="/cart" className="btn btn-outline">اذهبي للسلة</Link>
+        <Link href="/cart" className="btn btn-outline">Go to Cart</Link>
       </div>
     </div>
   );

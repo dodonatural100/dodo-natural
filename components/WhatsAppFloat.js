@@ -1,6 +1,6 @@
 export default function WhatsAppFloat({ whatsapp, message }) {
   if (!whatsapp) return null;
-  const text = encodeURIComponent(message || "أهلاً، عايزة أسأل عن منتجات دودو ناتشورال");
+  const text = encodeURIComponent(message || "Hi! I have a question about Dodo Natural products.");
   return (
     <a
       href={`https://wa.me/${whatsapp}?text=${text}`}

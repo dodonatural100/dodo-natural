@@ -3,9 +3,13 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useCart } from "@/lib/cart-context";
+import { CATEGORY_LOOKUP } from "@/lib/categories";
 
-const CATEGORY_LABEL = { hair: "للشعر", skin: "للبشرة" };
-const CATEGORY_EMOJI = { hair: "🧴", skin: "🌸" };
+const SECTION_BG = {
+  "hair-care": "linear-gradient(135deg,#F3E6D3,#E4C9A0)",
+  "body-care": "linear-gradient(135deg,#F0E8DC,#D8C4A8)",
+  "face-care": "linear-gradient(135deg,#F3E6D3,#EAD5B5)",
+};
 
 export default function ProductCard({ product }) {
   const { addItem } = useCart();
@@ -14,6 +18,7 @@ export default function ProductCard({ product }) {
   const discountPct = hasDiscount
     ? Math.round((1 - Number(product.price) / Number(product.compare_at_price)) * 100)
     : 0;
+  const catInfo = CATEGORY_LOOKUP[product.category];
 
   function handleAdd() {
     addItem(product, 1);
@@ -27,38 +32,34 @@ export default function ProductCard({ product }) {
         <div
           className="product-media"
           style={{
-            background: product.category === "hair"
-              ? "linear-gradient(135deg,#FDEAE2,#FBD9C7)"
-              : "linear-gradient(135deg,#FDEAE2,#F6C9DE)",
+            background: SECTION_BG[catInfo?.sectionKey] || "linear-gradient(135deg,#F3E6D3,#E4C9A0)",
           }}
         >
-          {product.image_url ? (
+          {product.image_url && (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={product.image_url} alt={product.name} />
-          ) : (
-            <span className="product-emoji">{CATEGORY_EMOJI[product.category] || "🌿"}</span>
           )}
-          {!product.in_stock && <span className="stock-badge">غير متوفر حاليًا</span>}
-          {hasDiscount && <span className="discount-badge">خصم {discountPct}٪</span>}
+          {!product.in_stock && <span className="stock-badge">Out of stock</span>}
+          {hasDiscount && <span className="discount-badge">{discountPct}% OFF</span>}
         </div>
       </Link>
       <div className="product-body">
-        <span className="product-tag">{CATEGORY_LABEL[product.category] || product.category}</span>
+        <span className="product-tag">{catInfo?.label || product.category}</span>
         <Link href={`/products/${product.id}`} className="product-title-link">
           <h3>{product.name}</h3>
         </Link>
         <p>{product.description}</p>
         <div className="product-footer">
           <span className="price-group">
-            <span className="price">{Number(product.price).toFixed(2)} ج.م</span>
-            {hasDiscount && <span className="compare-price">{Number(product.compare_at_price).toFixed(2)} ج.م</span>}
+            <span className="price">EGP {Number(product.price).toFixed(2)}</span>
+            {hasDiscount && <span className="compare-price">EGP {Number(product.compare_at_price).toFixed(2)}</span>}
           </span>
           <button
             className="order-btn"
             onClick={handleAdd}
             disabled={!product.in_stock}
           >
-            {!product.in_stock ? "غير متوفر" : added ? "تمت الإضافة ✓" : "أضيفي للسلة"}
+            {!product.in_stock ? "Unavailable" : added ? "Added" : "Add to Cart"}
           </button>
         </div>
       </div>

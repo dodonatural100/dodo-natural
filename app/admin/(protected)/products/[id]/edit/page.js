@@ -12,7 +12,7 @@ export default async function EditProductPage({ params }) {
   return (
     <div>
       <div className="admin-header">
-        <h1>تعديل: {product.name}</h1>
+        <h1>Edit: {product.name}</h1>
       </div>
       <ProductForm product={product} />
     </div>
