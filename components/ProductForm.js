@@ -77,6 +77,21 @@ export default function ProductForm({ product }) {
         </div>
       </div>
 
+      <div className="form-grid-2">
+        <div className="form-row">
+          <label>Size <span className="hint">(optional — for raw ingredients)</span></label>
+          <input name="size_value" type="number" step="0.01" min="0" defaultValue={product?.size_value ?? ""} placeholder="e.g. 100" />
+        </div>
+        <div className="form-row">
+          <label>Unit</label>
+          <select name="unit" defaultValue={product?.unit || ""}>
+            <option value="">None</option>
+            <option value="ml">ml (oils)</option>
+            <option value="g">g (butters)</option>
+          </select>
+        </div>
+      </div>
+
       <div className="form-row">
         <label>Category</label>
         <select name="category" defaultValue={product?.category || ALL_CATEGORY_KEYS[0]}>

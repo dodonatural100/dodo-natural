@@ -9,6 +9,7 @@ const SECTION_BG = {
   "hair-care": "linear-gradient(135deg,#F3E6D3,#E4C9A0)",
   "body-care": "linear-gradient(135deg,#F0E8DC,#D8C4A8)",
   "face-care": "linear-gradient(135deg,#F3E6D3,#EAD5B5)",
+  "ingredients": "linear-gradient(135deg,#F2ECDF,#DFCBA6)",
 };
 
 export default function ProductCard({ product }) {
@@ -48,6 +49,9 @@ export default function ProductCard({ product }) {
         <Link href={`/products/${product.id}`} className="product-title-link">
           <h3>{product.name}</h3>
         </Link>
+        {product.size_value && product.unit && (
+          <p className="product-size">{Number(product.size_value)}{product.unit}</p>
+        )}
         <p>{product.description}</p>
         <div className="product-footer">
           <span className="price-group">

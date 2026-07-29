@@ -9,6 +9,7 @@ const SLOTS = [
   { key: "category_image_hair-care", label: "Hair Care Category Photo" },
   { key: "category_image_body-care", label: "Body Care Category Photo" },
   { key: "category_image_face-care", label: "Face Care Category Photo" },
+  { key: "category_image_ingredients", label: "Ingredients Category Photo" },
 ];
 
 function ImageRow({ slot, currentUrl }) {
