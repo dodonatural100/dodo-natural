@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { upload } from "@vercel/blob/client";
 import { updateSiteImage } from "@/lib/actions/settings";
 
 const SLOTS = [
@@ -15,40 +16,57 @@ const SLOTS = [
 function ImageRow({ slot, currentUrl }) {
   const router = useRouter();
   const [preview, setPreview] = useState(currentUrl || null);
+  const [uploadedUrl, setUploadedUrl] = useState(null);
+  const [uploading, setUploading] = useState(false);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
   const [saved, setSaved] = useState(false);
 
-  function handleFileChange(e) {
+  async function handleFileChange(e) {
     const file = e.target.files?.[0];
     if (!file) return;
-    if (file.size > 8 * 1024 * 1024) {
-      setError("That image is too large (max 8MB). Please choose a smaller file.");
+    if (file.size > 15 * 1024 * 1024) {
+      setError("That image is too large (max 15MB). Please choose a smaller file.");
       e.target.value = "";
       return;
     }
     setError("");
     setPreview(URL.createObjectURL(file));
+    setUploading(true);
+    try {
+      const blob = await upload(file.name, file, {
+        access: "public",
+        handleUploadUrl: "/api/upload",
+      });
+      setUploadedUrl(blob.url);
+    } catch (err) {
+      setError(err.message || "Upload failed, please try again.");
+      setUploadedUrl(null);
+    } finally {
+      setUploading(false);
+    }
   }
 
   async function handleSubmit(e) {
     e.preventDefault();
     setError("");
     setSaved(false);
+    if (!uploadedUrl) {
+      setError("Please choose an image first.");
+      return;
+    }
     setPending(true);
-    const formData = new FormData(e.target);
     try {
-      const result = await updateSiteImage(slot.key, formData);
+      const result = await updateSiteImage(slot.key, uploadedUrl);
       if (!result.success) {
         setError(result.error || "Something went wrong, please try again.");
-        setPending(false);
         return;
       }
       setSaved(true);
       router.refresh();
       setTimeout(() => setSaved(false), 2500);
     } catch (err) {
-      setError(err.message || "Upload failed — the image may be too large. Try a smaller file.");
+      setError(err.message || "Something went wrong, please try again.");
     } finally {
       setPending(false);
     }
@@ -67,10 +85,11 @@ function ImageRow({ slot, currentUrl }) {
             <img src={preview} alt={slot.label} />
           )}
         </div>
-        <input type="file" name="image" accept="image/*" onChange={handleFileChange} required={!currentUrl} />
+        <input type="file" accept="image/*" onChange={handleFileChange} />
+        {uploading && <p className="hint" style={{ marginTop: 6 }}>Uploading image...</p>}
       </div>
-      <button type="submit" className="btn btn-primary" disabled={pending}>
-        {pending ? "Uploading..." : "Save Image"}
+      <button type="submit" className="btn btn-primary" disabled={pending || uploading || !uploadedUrl}>
+        {pending ? "Saving..." : "Save Image"}
       </button>
     </form>
   );

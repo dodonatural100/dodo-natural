@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { upload } from "@vercel/blob/client";
 import { createProduct, updateProduct } from "@/lib/actions/products";
 import { NAV_STRUCTURE, ALL_CATEGORY_KEYS } from "@/lib/categories";
 
@@ -9,19 +10,34 @@ export default function ProductForm({ product }) {
   const router = useRouter();
   const isEdit = Boolean(product);
   const [pending, setPending] = useState(false);
+  const [uploading, setUploading] = useState(false);
   const [error, setError] = useState("");
   const [preview, setPreview] = useState(product?.image_url || null);
+  const [uploadedUrl, setUploadedUrl] = useState(null);
 
-  function handleImageChange(e) {
+  async function handleImageChange(e) {
     const file = e.target.files?.[0];
     if (!file) return;
-    if (file.size > 8 * 1024 * 1024) {
-      setError("That image is too large (max 8MB). Please choose a smaller file.");
+    if (file.size > 15 * 1024 * 1024) {
+      setError("That image is too large (max 15MB). Please choose a smaller file.");
       e.target.value = "";
       return;
     }
     setError("");
     setPreview(URL.createObjectURL(file));
+    setUploading(true);
+    try {
+      const blob = await upload(file.name, file, {
+        access: "public",
+        handleUploadUrl: "/api/upload",
+      });
+      setUploadedUrl(blob.url);
+    } catch (err) {
+      setError(err.message || "Image upload failed, please try again.");
+      setUploadedUrl(null);
+    } finally {
+      setUploading(false);
+    }
   }
 
   async function handleSubmit(e) {
@@ -29,6 +45,7 @@ export default function ProductForm({ product }) {
     setError("");
     setPending(true);
     const formData = new FormData(e.target);
+    if (uploadedUrl) formData.set("image_url", uploadedUrl);
 
     try {
       const result = isEdit
@@ -60,7 +77,8 @@ export default function ProductForm({ product }) {
             <img src={preview} alt="Preview" />
           )}
         </div>
-        <input type="file" name="image" accept="image/*" onChange={handleImageChange} />
+        <input type="file" accept="image/*" onChange={handleImageChange} />
+        {uploading && <p className="hint" style={{ marginTop: 6 }}>Uploading image...</p>}
       </div>
 
       <div className="form-row">
@@ -118,7 +136,7 @@ export default function ProductForm({ product }) {
       </div>
 
       <div className="form-actions">
-        <button type="submit" className="btn btn-primary" disabled={pending}>
+        <button type="submit" className="btn btn-primary" disabled={pending || uploading}>
           {pending ? "Saving..." : isEdit ? "Save Changes" : "Add Product"}
         </button>
         <button type="button" className="btn btn-outline" onClick={() => router.push("/admin/products")}>Cancel</button>

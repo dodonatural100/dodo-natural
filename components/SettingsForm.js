@@ -11,6 +11,7 @@ export default function SettingsForm({ settings }) {
     shipping_fee: settings.shipping_fee || "0",
     admin_notify_email: settings.admin_notify_email || "",
     store_name: settings.store_name || "Dodo Natural",
+    topbar_text: settings.topbar_text || "Free shipping across Egypt on orders over EGP 500",
   });
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
@@ -49,6 +50,11 @@ export default function SettingsForm({ settings }) {
       <div className="form-row">
         <label>Store Name</label>
         <input value={form.store_name} onChange={(e) => update("store_name", e.target.value)} />
+      </div>
+
+      <div className="form-row">
+        <label>Top Banner Text <span className="hint">the strip shown above the header on every page</span></label>
+        <input value={form.topbar_text} onChange={(e) => update("topbar_text", e.target.value)} placeholder="Free shipping across Egypt on orders over EGP 500" />
       </div>
 
       <div className="form-row">
