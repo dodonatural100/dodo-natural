@@ -20,7 +20,14 @@ export default function Header() {
     <header className="site-header" aria-label="Main navigation">
       <div className="wrap header-inner">
         <Link href="/" className="brand" onClick={closeAll}>
-          <Image src="/logo.png" alt="Dodo Natural" width={54} height={54} className="brand-logo" priority />
+         <Image
+            src="/official logo no name.svg"
+            alt="Dodo Natural"
+            width={54}
+            height={54}
+            className="brand-logo"
+            priority
+          />
           <span className="brand-name">Dodo Natural</span>
         </Link>
 

@@ -10,7 +10,13 @@ export default function Footer({ whatsapp }) {
       <div className="footer-topline" aria-hidden="true"><span>DODO NATURAL</span><span>SMALL BATCHES · CRAFTED WITH CARE</span></div>
       <div className="wrap footer-inner">
         <div className="footer-brand">
-          <Image src="/logo.png" alt="Dodo Natural" width={52} height={52} className="footer-logo" />
+           <Image
+            src="/official logo copy.svg"
+            alt="Dodo Natural"
+            width={52}
+            height={52}
+            className="footer-logo"
+          />
           <p>Thoughtful hair &amp; skin care, made with care. <span lang="ar" dir="rtl">عناية بالشعر والبشرة بتفاصيل مدروسة.</span></p>
           <span className="footer-tagline">Small batches, crafted with care <span lang="ar" dir="rtl">دفعات صغيرة، بعناية في كل تفصيلة</span></span>
         </div>
