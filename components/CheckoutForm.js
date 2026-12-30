@@ -57,9 +57,9 @@ export default function CheckoutForm({ shippingFee }) {
   if (hydrated && items.length === 0) {
     return (
       <div className="empty-cart">
-        <h1>Your Cart is Empty</h1>
-        <p>Add some products to your cart before checking out.</p>
-        <Link href="/products" className="btn btn-primary">Shop Now</Link>
+        <h1>Your Cart is Empty <span lang="ar" dir="rtl">سلتك فارغة</span></h1>
+        <p>Add some products to your cart before checking out. <span lang="ar" dir="rtl">أضف منتجات إلى سلتك أولًا.</span></p>
+        <Link href="/products" className="btn btn-primary">Shop Now · تسوّق الآن</Link>
       </div>
     );
   }
@@ -73,45 +73,45 @@ export default function CheckoutForm({ shippingFee }) {
 
         <div className="form-grid-2">
           <div className="form-row">
-            <label>Full Name</label>
+            <label>Full Name <span lang="ar" dir="rtl">الاسم بالكامل</span></label>
             <input required value={form.customerName} onChange={(e) => update("customerName", e.target.value)} placeholder="Your full name" />
           </div>
           <div className="form-row">
-            <label>Phone Number</label>
+            <label>Phone Number <span lang="ar" dir="rtl">رقم الهاتف</span></label>
             <input required type="tel" dir="ltr" value={form.phone} onChange={(e) => update("phone", e.target.value)} placeholder="01xxxxxxxxx" />
           </div>
         </div>
 
         <div className="form-row">
-          <label>Email <span className="hint">(optional — we&apos;ll send you a copy of your invoice)</span></label>
+          <label>Email <span lang="ar" dir="rtl">البريد الإلكتروني</span> <span className="hint">(optional — we&apos;ll send you a copy of your invoice · اختياري لإرسال الفاتورة)</span></label>
           <input type="email" dir="ltr" value={form.email} onChange={(e) => update("email", e.target.value)} placeholder="example@email.com" />
         </div>
 
         <div className="form-row">
-          <label>Governorate</label>
+          <label>Governorate <span lang="ar" dir="rtl">المحافظة</span></label>
           <select required value={form.governorate} onChange={(e) => update("governorate", e.target.value)}>
-            <option value="" disabled>Select your governorate</option>
+            <option value="" disabled>Select your governorate · اختر المحافظة</option>
             {GOVERNORATES.map((g) => <option key={g} value={g}>{g}</option>)}
           </select>
         </div>
 
         <div className="form-row">
-          <label>Full Address</label>
+          <label>Full Address <span lang="ar" dir="rtl">العنوان بالتفصيل</span></label>
           <textarea required rows={3} value={form.address} onChange={(e) => update("address", e.target.value)} placeholder="Area, street, building number, floor, apartment..." />
         </div>
 
         <div className="form-row">
-          <label>Notes <span className="hint">(optional)</span></label>
+          <label>Notes <span lang="ar" dir="rtl">ملاحظات</span> <span className="hint">(optional · اختياري)</span></label>
           <textarea rows={2} value={form.notes} onChange={(e) => update("notes", e.target.value)} placeholder="e.g. Call before delivery" />
         </div>
 
         <button type="submit" className="btn btn-primary btn-block" disabled={pending}>
-          {pending ? "Placing your order..." : "Confirm Order"}
+          {pending ? "Placing your order... · جارٍ إرسال الطلب" : "Confirm Order · تأكيد الطلب"}
         </button>
       </form>
 
       <div className="order-summary-card">
-        <h3>Order Summary</h3>
+        <h3>Order Summary <span lang="ar" dir="rtl">ملخص الطلب</span></h3>
         {items.map((it) => (
           <div className="summary-item" key={it.id}>
             <span>{it.name} × {it.qty}</span>
@@ -119,15 +119,15 @@ export default function CheckoutForm({ shippingFee }) {
           </div>
         ))}
         <div className="summary-row" style={{ marginTop: 10 }}>
-          <span>Subtotal</span>
+          <span>Subtotal <small lang="ar" dir="rtl">المجموع الفرعي</small></span>
           <span>EGP {subtotal.toFixed(2)}</span>
         </div>
         <div className="summary-row">
-          <span>Shipping</span>
+          <span>Shipping <small lang="ar" dir="rtl">الشحن</small></span>
           <span>EGP {shippingFee.toFixed(2)}</span>
         </div>
         <div className="summary-row total">
-          <span>Total</span>
+          <span>Total <small lang="ar" dir="rtl">الإجمالي</small></span>
           <span>EGP {total.toFixed(2)}</span>
         </div>
       </div>

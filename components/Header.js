@@ -17,18 +17,20 @@ export default function Header() {
   }
 
   return (
-    <header className="site-header">
+    <header className="site-header" aria-label="Main navigation">
       <div className="wrap header-inner">
         <Link href="/" className="brand" onClick={closeAll}>
           <Image src="/logo.png" alt="Dodo Natural" width={54} height={54} className="brand-logo" priority />
           <span className="brand-name">Dodo Natural</span>
         </Link>
 
-        <nav className={`main-nav ${open ? "open" : ""}`}>
+        <nav id="primary-navigation" className={`main-nav ${open ? "open" : ""}`}>
           {NAV_STRUCTURE.map((section) => (
             <div className="nav-dropdown" key={section.key}>
               <button
                 className="nav-dropdown-trigger"
+                aria-expanded={mobileExpanded === section.key}
+                aria-haspopup="true"
                 onClick={() => setMobileExpanded((cur) => (cur === section.key ? null : section.key))}
               >
                 {section.label}
@@ -41,14 +43,14 @@ export default function Header() {
                   </Link>
                 ))}
                 <Link href={`/products?section=${section.key}`} onClick={closeAll} className="nav-dropdown-viewall">
-                  View all {section.label}
+                  View all {section.label} · عرض الكل
                 </Link>
               </div>
             </div>
           ))}
-          <Link href="/products" onClick={closeAll}>Shop All</Link>
-          <Link href="/#about" onClick={closeAll}>About</Link>
-          <Link href="/#contact" onClick={closeAll}>Contact</Link>
+          <Link href="/products" onClick={closeAll}>Shop All <span lang="ar" dir="rtl">كل المنتجات</span></Link>
+          <Link href="/#about" onClick={closeAll}>About <span lang="ar" dir="rtl">عنّا</span></Link>
+          <Link href="/#contact" onClick={closeAll}>Contact <span lang="ar" dir="rtl">تواصل</span></Link>
         </nav>
 
         <div className="header-actions">
@@ -60,7 +62,7 @@ export default function Header() {
             </svg>
             {count > 0 && <span className="cart-badge">{count}</span>}
           </Link>
-          <button className="nav-toggle" aria-label="Open menu" onClick={() => setOpen((v) => !v)}>
+          <button className="nav-toggle" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="primary-navigation" onClick={() => setOpen((v) => !v)}>
             <span></span><span></span><span></span>
           </button>
         </div>

@@ -63,7 +63,7 @@ export default function ProductCard({ product }) {
             onClick={handleAdd}
             disabled={!product.in_stock}
           >
-            {!product.in_stock ? "Unavailable" : added ? "Added" : "Add to Cart"}
+            {!product.in_stock ? "Unavailable · غير متاح" : added ? "Added · تمت الإضافة" : "Add to Cart · أضف للسلة"}
           </button>
         </div>
       </div>

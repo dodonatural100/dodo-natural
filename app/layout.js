@@ -1,8 +1,27 @@
 import "./globals.css";
 
 export const metadata = {
-  title: "Dodo Natural | Natural Hair & Skin Care",
-  description: "Dodo Natural — 100% natural hair and skin care products, formulated without harsh chemicals.",
+  metadataBase: new URL("https://dodo-natural-hvtx.vercel.app"),
+  title: {
+    default: "Dodo Natural | Thoughtful Hair & Skin Care",
+    template: "%s | Dodo Natural",
+  },
+  description: "Thoughtful hair and skin care, made in small batches. عناية بالشعر والبشرة بتفاصيل مدروسة.",
+  applicationName: "Dodo Natural",
+  openGraph: {
+    type: "website",
+    siteName: "Dodo Natural",
+    title: "Dodo Natural | Thoughtful Hair & Skin Care",
+    description: "Thoughtful hair and skin care, made in small batches.",
+    url: "/",
+    images: [{ url: "/hero-banner.jpg", width: 1200, height: 630, alt: "Dodo Natural" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Dodo Natural | Thoughtful Hair & Skin Care",
+    description: "Thoughtful hair and skin care, made in small batches.",
+    images: ["/hero-banner.jpg"],
+  },
 };
 
 export default function RootLayout({ children }) {

@@ -7,25 +7,27 @@ export default function Footer({ whatsapp }) {
 
   return (
     <footer className="site-footer" id="contact">
+      <div className="footer-topline" aria-hidden="true"><span>DODO NATURAL</span><span>SMALL BATCHES · CRAFTED WITH CARE</span></div>
       <div className="wrap footer-inner">
         <div className="footer-brand">
           <Image src="/logo.png" alt="Dodo Natural" width={52} height={52} className="footer-logo" />
-          <p>Natural hair &amp; skin care, formulated without harsh chemicals.</p>
+          <p>Thoughtful hair &amp; skin care, made with care. <span lang="ar" dir="rtl">عناية بالشعر والبشرة بتفاصيل مدروسة.</span></p>
+          <span className="footer-tagline">Small batches, crafted with care <span lang="ar" dir="rtl">دفعات صغيرة، بعناية في كل تفصيلة</span></span>
         </div>
         <div className="footer-links">
-          <h4>Shop</h4>
+          <h4>Shop <span lang="ar" dir="rtl">تسوّق</span></h4>
           {NAV_STRUCTURE.map((section) => (
             <a key={section.key} href={`/products?section=${section.key}`}>{section.label}</a>
           ))}
         </div>
         <div className="footer-links">
-          <h4>Company</h4>
-          <a href="/#about">Our Story</a>
-          <a href="/#why">Why Dodo</a>
-          <a href={waLink} target="_blank" rel="noopener noreferrer">Contact Us</a>
+          <h4>Company <span lang="ar" dir="rtl">عن البراند</span></h4>
+          <a href="/#about">Our Story · حكايتنا</a>
+          <a href="/#why">Why Dodo · ليه دودو</a>
+          <a href={waLink} target="_blank" rel="noopener noreferrer">Contact Us · تواصل معنا</a>
         </div>
         <div className="footer-social">
-          <h4>Follow Us</h4>
+          <h4>Follow Us <span lang="ar" dir="rtl">تابعنا</span></h4>
           <div className="social-icons">
             <a href={SOCIAL_LINKS.facebook} aria-label="Facebook" target="_blank" rel="noopener noreferrer">
               <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
@@ -47,7 +49,7 @@ export default function Footer({ whatsapp }) {
           </div>
         </div>
       </div>
-      <div className="footer-bottom">© {new Date().getFullYear()} Dodo Natural — All rights reserved.</div>
+      <div className="footer-bottom"><span>© {new Date().getFullYear()} Dodo Natural — All rights reserved.</span><span lang="ar" dir="rtl">جميع الحقوق محفوظة لدودو ناتشورال</span></div>
     </footer>
   );
 }

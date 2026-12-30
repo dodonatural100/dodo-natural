@@ -1,167 +1,115 @@
 import Link from "next/link";
 import Image from "next/image";
-import { getProducts, getSettings } from "@/lib/db";
+import { getPublicProducts, getSettings } from "@/lib/db";
 import ProductCard from "@/components/ProductCard";
-import { NAV_STRUCTURE } from "@/lib/categories";
 
 export const dynamic = "force-dynamic";
 
-const PROMO_TILES = [
-  { title: "Formulated From Nature", text: "Every ingredient chosen for a reason.", href: "/#about", cta: "Our Story" },
-  { title: "Free From Additives", text: "No sulfates, parabens, or synthetic fragrance.", href: "/#why", cta: "Our Promise" },
-  { title: "Made By Hand", text: "Small batches, crafted with care.", href: "/products", cta: "Shop Now" },
-];
-
 export default async function HomePage() {
-  const [products, settings] = await Promise.all([getProducts({ limit: 8 }), getSettings()]);
+  // Keep the homepage intentionally edited: a compact collection feels curated,
+  // and new products can be added through the existing admin without placeholders.
+  const [products, settings] = await Promise.all([getPublicProducts(), getSettings()]);
   const waLink = `https://wa.me/${settings.whatsapp_number}?text=${encodeURIComponent(
-    "Hi! I have a question about Dodo Natural products."
+    "Hello Dodo Natural, I would like to ask about your products.\nمرحبًا دودو ناتشورال، أود الاستفسار عن منتجاتكم."
   )}`;
 
   return (
     <>
-      {/* ===== Hero ===== */}
-      <section className="hero" id="top">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={settings.hero_image || "/hero-banner.jpg"} alt="" className="hero-bg" />
-        <div className="hero-overlay" />
-        <div className="hero-inner">
-          <h1 className="hero-title">formulated from nature</h1>
-          <p className="hero-sub">All natural hair and skin care lives here.</p>
-          <div className="hero-actions">
-            <Link href="/products" className="btn btn-primary">Shop All</Link>
+      <section className="quiet-hero" id="top">
+        <div className="quiet-hero-art">
+          {/* The hero can be an admin-uploaded Vercel Blob URL, so use a plain img
+              instead of Next Image's hostname allowlist. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={settings.hero_image || "/hero-banner.jpg"}
+            alt="Botanical illustration in Dodo Natural's warm neutral palette"
+            className="quiet-hero-image"
+          />
+          <div className="quiet-hero-mark">
+            <Image src="/logo.png" alt="Dodo Natural" width={104} height={104} />
           </div>
+        </div>
+        <div className="quiet-hero-copy">
+          <p className="eyebrow">Small batches, crafted with care</p>
+          <h1>Care, made<br /><em>thoughtfully.</em></h1>
+          <p className="quiet-hero-ar" lang="ar" dir="rtl">عناية بتفاصيل تستحق الاهتمام.</p>
+          <p className="quiet-hero-description">
+            Thoughtful hair and skin care, made in small batches.
+            <span lang="ar" dir="rtl"> منتجات للعناية بالشعر والبشرة، تُحضّر بعناية وفي دفعات صغيرة.</span>
+          </p>
+          <div className="hero-actions quiet-hero-actions">
+            <Link href="/products" className="btn btn-primary">Explore the collection <span aria-hidden="true">↗</span></Link>
+            <Link href="/#about" className="quiet-text-link">Our approach <span lang="ar" dir="rtl">طريقتنا</span></Link>
+          </div>
+          <p className="quiet-hero-note">DODO NATURAL <span>·</span> EVERYDAY CARE, CONSIDERED</p>
         </div>
       </section>
 
-      {/* ===== Promo tiles ===== */}
-      <section className="promo-row">
-        {PROMO_TILES.map((tile) => (
-          <Link href={tile.href} className="promo-tile" key={tile.title}>
-            <div className="promo-fallback" />
-            <div className="promo-tile-content">
-              <h3>{tile.title}</h3>
-              <p>{tile.text}</p>
-              <span className="promo-link">{tile.cta}</span>
+      <section className="collection-section section" id="products">
+        <div className="wrap">
+          <div className="collection-heading">
+            <div>
+              <p className="eyebrow">The collection <span lang="ar" dir="rtl">· مجموعتنا</span></p>
+              <h2 className="section-title">A considered few.</h2>
+              <p className="collection-ar" lang="ar" dir="rtl">اختيارات مختارة بعناية لروتينك اليومي.</p>
             </div>
-          </Link>
-        ))}
-      </section>
-
-      {/* ===== Shop by category ===== */}
-      <section className="section">
-        <div className="wrap">
-          <p className="eyebrow center">Shop by Category</p>
-          <h2 className="section-title center">Find What You Need</h2>
-          <p className="section-lead">Gentle, effective formulas for hair, body, and face — made from ingredients you can pronounce.</p>
-          <div className="cat-strip">
-            {NAV_STRUCTURE.map((section) => (
-              <Link href={`/products?section=${section.key}`} className="cat-card" key={section.key}>
-                <div className="cat-card-media">
-                  {settings[`category_image_${section.key}`] && (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={settings[`category_image_${section.key}`]} alt={section.label} />
-                  )}
-                </div>
-                <h3>{section.label}</h3>
-                <span>Shop Now</span>
-              </Link>
-            ))}
+            <p className="collection-intro">Discover our current edit of hair and skin essentials. <span lang="ar" dir="rtl">اكتشفي المنتجات المتاحة حاليًا للعناية بالشعر والبشرة.</span></p>
           </div>
-        </div>
-      </section>
-
-      {/* ===== Featured products ===== */}
-      <section className="section section-tint" id="products">
-        <div className="wrap">
-          <p className="eyebrow center">Our Collection</p>
-          <h2 className="section-title center">Bestsellers</h2>
-          <p className="section-lead">A few favourites to start with.</p>
 
           {products.length === 0 ? (
-            <p className="empty-note">New products coming soon.</p>
+            <div className="collection-empty">
+              <p className="eyebrow">Coming soon <span lang="ar" dir="rtl">· قريبًا</span></p>
+              <h3>Our collection is being prepared.</h3>
+              <p lang="ar" dir="rtl">نعمل على تجهيز مجموعتنا. تواصلي معنا لمعرفة المتاح.</p>
+              <a href={waLink} className="btn btn-outline" target="_blank" rel="noopener noreferrer">Ask us on WhatsApp</a>
+            </div>
           ) : (
-            <div className="product-grid">
-              {products.map((p) => <ProductCard key={p.id} product={p} />)}
+            <div className={`product-grid collection-grid count-${products.length}`}>
+              {products.map((product) => <ProductCard key={product.id} product={product} />)}
             </div>
           )}
-
-          <div style={{ textAlign: "center", marginTop: 56 }}>
-            <Link href="/products" className="btn btn-outline">View All Products</Link>
+          <div className="collection-bottom">
+            <Link href="/products" className="btn btn-outline">View the collection <span lang="ar" dir="rtl">عرض المنتجات</span></Link>
+            <span>Made with care. Chosen with intention. <span lang="ar" dir="rtl">عناية في كل تفصيلة.</span></span>
           </div>
         </div>
       </section>
 
-      {/* ===== About ===== */}
-      <section className="section" id="about">
-        <div className="wrap about-inner">
-          <div className="about-media">
-            <Image src="/logo.png" alt="Dodo Natural" width={230} height={230} className="about-logo" />
+      <section className="brand-story section" id="about">
+        <div className="wrap brand-story-inner">
+          <div className="brand-story-symbol">
+            <Image src="/logo.png" alt="Dodo Natural botanical logo" width={190} height={190} />
+            <span>BE NATURAL · BE YOU</span>
           </div>
-          <div className="about-copy">
-            <p className="eyebrow">Our Story</p>
-            <h2 className="section-title">Safer care, from the ground up</h2>
-            <p>Dodo Natural began with a simple belief: nature already gives us everything our skin and hair need to thrive. Every product is made with carefully chosen plant oils and botanical extracts — never harsh chemicals or synthetic preservatives.</p>
-            <p>We craft in small batches and pay attention to every detail, from sourcing each ingredient to the moment your order reaches your door.</p>
-            <Link href="/products" className="btn btn-outline">Shop the Range</Link>
+          <div className="brand-story-copy">
+            <p className="eyebrow">A little about us <span lang="ar" dir="rtl">· حكايتنا</span></p>
+            <h2 className="section-title">Less noise.<br /><em>More thoughtful care.</em></h2>
+            <p>At Dodo Natural, we believe everyday care should feel simple, considered, and personal. We focus on thoughtful formulas, useful products, and the small details that make a routine your own.</p>
+            <p lang="ar" dir="rtl">في دودو ناتشورال، بنؤمن إن العناية اليومية لازم تكون بسيطة ومدروسة وقريبة من احتياجاتك. بنهتم بتركيبات منتجاتنا، وفايدتها، والتفاصيل الصغيرة اللي بتفرق في روتينك.</p>
           </div>
         </div>
       </section>
 
-      {/* ===== Why us ===== */}
-      <section className="section section-tint" id="why">
+      <section className="promise-section section" id="why">
         <div className="wrap">
-          <p className="eyebrow center">Our Promise</p>
-          <h2 className="section-title center">What we leave out matters</h2>
-          <p className="section-lead">We keep our formulas short, honest, and gentle enough for the whole family.</p>
-          <div className="why-grid">
-            <div className="why-card">
-              <div className="why-rule" />
-              <h3>Pure Ingredients</h3>
-              <p>Sourced from trusted natural suppliers — no fillers, no synthetic substitutes, nothing hidden.</p>
-            </div>
-            <div className="why-card">
-              <div className="why-rule" />
-              <h3>Thoughtful Formulas</h3>
-              <p>Balanced for different hair and skin types, and refined continuously based on real feedback.</p>
-            </div>
-            <div className="why-card">
-              <div className="why-rule" />
-              <h3>Real Care</h3>
-              <p>We help you find what actually suits you — not just whatever we&apos;d like to sell.</p>
-            </div>
+          <div className="promise-heading">
+            <p className="eyebrow">The Dodo approach <span lang="ar" dir="rtl">· أسلوبنا</span></p>
+            <h2 className="section-title">Small details make<br />a meaningful difference.</h2>
+          </div>
+          <div className="promise-grid">
+            <article><span>01</span><h3>Thoughtful choices</h3><p>Products selected and developed with care. <span lang="ar" dir="rtl">اختيارات ومنتجات بنهتم بتفاصيلها.</span></p></article>
+            <article><span>02</span><h3>Small-batch care</h3><p>A personal approach, with attention to every batch. <span lang="ar" dir="rtl">اهتمام بالتفاصيل في كل دفعة.</span></p></article>
+            <article><span>03</span><h3>Here to help</h3><p>Questions about a product? We are happy to help. <span lang="ar" dir="rtl">عندك سؤال؟ إحنا هنا نساعدك.</span></p></article>
           </div>
         </div>
       </section>
 
-      {/* ===== Testimonials ===== */}
-      <section className="section">
-        <div className="wrap">
-          <p className="eyebrow center">Customer Love</p>
-          <h2 className="section-title center">Real Experiences</h2>
-          <div className="testi-grid" style={{ marginTop: 50 }}>
-            <blockquote className="testi-card">
-              <p>&ldquo;This hair oil changed my routine completely — my hair is softer and stronger after one month.&rdquo;</p>
-              <cite>Sara M.</cite>
-            </blockquote>
-            <blockquote className="testi-card">
-              <p>&ldquo;The moisturizer is lightweight, absorbs fast, and smells incredible. Truly natural.&rdquo;</p>
-              <cite>Mona A.</cite>
-            </blockquote>
-            <blockquote className="testi-card">
-              <p>&ldquo;Great service and fast delivery. These products really made a difference for me.&rdquo;</p>
-              <cite>Yasmine K.</cite>
-            </blockquote>
-          </div>
-        </div>
-      </section>
-
-      {/* ===== CTA ===== */}
-      <section className="cta-band">
-        <div className="wrap cta-inner">
-          <h2>Not sure where to start?</h2>
-          <p>Message us and we&apos;ll help you find the right products for your hair and skin.</p>
-          <a href={waLink} className="btn btn-light" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+      <section className="quiet-cta" id="contact">
+        <div className="wrap quiet-cta-inner">
+          <p className="eyebrow">A little help goes a long way <span lang="ar" dir="rtl">· يسعدنا نساعدك</span></p>
+          <h2>Not sure where to begin?</h2>
+          <p lang="ar" dir="rtl">اسألينا عن المنتجات المناسبة لاحتياجاتك.</p>
+          <a href={waLink} className="btn btn-light" target="_blank" rel="noopener noreferrer">Talk to us on WhatsApp</a>
         </div>
       </section>
     </>

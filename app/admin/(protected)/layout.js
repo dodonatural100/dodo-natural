@@ -4,7 +4,7 @@ import AdminShell from "@/components/AdminShell";
 
 export const dynamic = "force-dynamic";
 
-export const metadata = { title: "Admin Panel | Dodo Natural" };
+export const metadata = { title: "Admin Panel | Dodo Natural", robots: { index: false, follow: false } };
 
 export default async function ProtectedAdminLayout({ children }) {
   const session = await getAdminSession();

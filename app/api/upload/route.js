@@ -3,9 +3,8 @@ import { NextResponse } from "next/server";
 import { getAdminSession } from "@/lib/auth";
 
 export async function POST(request) {
-  const body = await request.json();
-
   try {
+    const body = await request.json();
     const jsonResponse = await handleUpload({
       body,
       request,
@@ -29,6 +28,7 @@ export async function POST(request) {
 
     return NextResponse.json(jsonResponse);
   } catch (error) {
-    return NextResponse.json({ error: error.message }, { status: 400 });
+    const message = error instanceof Error ? error.message : "Upload failed.";
+    return NextResponse.json({ error: message }, { status: 400 });
   }
 }

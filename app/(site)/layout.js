@@ -11,7 +11,7 @@ export default async function SiteLayout({ children }) {
 
   return (
     <CartProvider>
-      <div className="topbar">{settings.topbar_text || "Free shipping across Egypt on orders over EGP 500"}</div>
+      <div className="topbar">{settings.topbar_text || "Delivery across Egypt · التوصيل لجميع المحافظات"}</div>
       <Header />
       {children}
       <Footer whatsapp={settings.whatsapp_number} />
