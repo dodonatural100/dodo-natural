@@ -21,7 +21,7 @@ export default function Header() {
       <div className="wrap header-inner">
         <Link href="/" className="brand" onClick={closeAll}>
          <Image
-            src="/official logo no name.svg"
+            src="/official-logo-no-name.svg"
             alt="Dodo Natural"
             width={54}
             height={54}

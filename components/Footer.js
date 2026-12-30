@@ -11,7 +11,7 @@ export default function Footer({ whatsapp }) {
       <div className="wrap footer-inner">
         <div className="footer-brand">
            <Image
-            src="/official logo copy.svg"
+            src="/official-logo.svg"
             alt="Dodo Natural"
             width={52}
             height={52}
