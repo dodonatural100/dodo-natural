@@ -26,7 +26,12 @@ export default function AdminShell({ children }) {
     <div className="admin-shell">
       <aside className="admin-sidebar">
         <div className="admin-brand">
-          <Image src="/logo.png" alt="Dodo Natural" width={40} height={40} />
+          <Image
+          src="/official-logo-no-name.svg"
+          alt="Dodo Natural"
+          width={40}
+          height={40}
+/>
           <span>Admin Panel</span>
         </div>
         <nav className="admin-nav">

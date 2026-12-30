@@ -26,7 +26,12 @@ export default async function HomePage() {
             className="quiet-hero-image"
           />
           <div className="quiet-hero-mark">
-            <Image src="/logo.png" alt="Dodo Natural" width={104} height={104} />
+            <Image
+            src="/official-logo-no-name.svg"
+            alt="Dodo Natural"
+            width={104}
+            height={104}
+/>
           </div>
         </div>
         <div className="quiet-hero-copy">
@@ -78,7 +83,12 @@ export default async function HomePage() {
       <section className="brand-story section" id="about">
         <div className="wrap brand-story-inner">
           <div className="brand-story-symbol">
-            <Image src="/logo.png" alt="Dodo Natural botanical logo" width={190} height={190} />
+            <Image
+            src="/official-logo-no-name.svg"
+            alt="Dodo Natural botanical logo"
+            width={190}
+            height={190}
+/>
             <span>BE NATURAL · BE YOU</span>
           </div>
           <div className="brand-story-copy">

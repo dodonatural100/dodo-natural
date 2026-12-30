@@ -33,7 +33,13 @@ export default function AdminLoginPage() {
   return (
     <div className="admin-login-wrap">
       <div className="admin-login-card">
-        <Image src="/logo.png" alt="Dodo Natural" width={64} height={64} style={{ margin: "0 auto" }} />
+        <Image
+        src="/official-logo-no-name.svg"
+        alt="Dodo Natural"
+        width={64}
+        height={64}
+        style={{ margin: "0 auto" }}
+/>
         <h1>Admin Login</h1>
         {error && <div className="form-error">{error}</div>}
         <form onSubmit={handleSubmit}>
