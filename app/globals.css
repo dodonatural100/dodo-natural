@@ -696,8 +696,11 @@ body{background:var(--white);color:var(--ink);}
 .shop-product-grid.count-4 .product-card{grid-column:auto;}
 .shop-product-grid.count-5 .product-card:nth-child(n+4){grid-column:span 3;width:100%;max-width:360px;justify-self:center;}
 .shop-product-grid .product-media{background:#F5F0E7!important;}
-.shop-product-grid .product-media img{object-fit:contain;padding:9%;mix-blend-mode:multiply;}
-.shop-product-grid .product-body{text-align:left;padding:17px 2px 0;}
+.shop-product-grid .product-media img{
+  object-fit:contain;
+  padding:0;
+  mix-blend-mode:multiply;
+}.shop-product-grid .product-body{text-align:left;padding:17px 2px 0;}
 .shop-product-grid .product-title-link h3{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.42rem;color:#394433;}
 .shop-product-grid .product-tag{color:#7B856F;letter-spacing:.13em;}
 .shop-product-grid .product-body>p{font-size:.83rem;line-height:1.7;}
