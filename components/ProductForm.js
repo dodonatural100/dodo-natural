@@ -57,6 +57,7 @@ export default function ProductForm({ product }) {
         setPending(false);
         return;
       }
+      setPending(false);
       router.push("/admin/products");
       router.refresh();
     } catch (err) {
